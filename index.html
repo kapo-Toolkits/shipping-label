@@ -9,6 +9,19 @@
 <body>
   <!-- Toolbar (hidden when printing) -->
   <div class="toolbar" id="toolbar">
+    <label class="tb-field">
+      <span>Layout / paper</span>
+      <select id="layoutSelect">
+        <option value="a5-1">A5 — 1 label / page</option>
+        <option value="a4-2">A4 — 2 labels / page</option>
+        <option value="a4-4">A4 — 4 labels / page</option>
+        <option value="a6-1">A6 — 1 label / page</option>
+      </select>
+    </label>
+    <label class="tb-field">
+      <span>Copies</span>
+      <input type="number" id="copiesInput" min="1" max="50" value="1" />
+    </label>
     <button type="button" id="printBtn">🖨️ Print / Save PDF</button>
     <button type="button" id="clearBtn">🧹 Clear</button>
     <span class="toolbar-note">🔒 Nothing is uploaded — everything stays in your browser.</span>
@@ -95,6 +108,9 @@
     </div>
 
   </div>
+
+  <!-- Print-only container: filled with N clones of the label per chosen layout -->
+  <div id="print-sheet" aria-hidden="true"></div>
 
   <!-- Libraries from CDN -->
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>

@@ -41,6 +41,28 @@ html, body {
 }
 .toolbar button:hover { background: #000; color: #fff; }
 .toolbar-note { font-size: 13px; color: #555; }
+.tb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+}
+.tb-field > span {
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+.tb-field select,
+.tb-field input {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 8px;
+  border: 2px solid #000;
+  background: #fff;
+  border-radius: 6px;
+}
+.tb-field input { width: 68px; }
 
 /* ---- The label ---- */
 .label {
@@ -147,18 +169,45 @@ html, body {
 .ref-footer { justify-content: flex-end; padding: 5px 8px; }
 .ref { font-size: 12px; font-weight: 700; text-align: right; }
 
-/* ---- Print ---- */
-@page { size: A5; margin: 6mm; }
+/* ---- Print-sheet (multi-up duplication) ---- */
+/* Hidden on screen; only used while printing. */
+#print-sheet { display: none; }
+
+/* The actual @page size/margin is injected by app.js into #page-style
+   (defaults below in case JS is unavailable). */
 
 @media print {
   html, body { background: #fff; }
   .toolbar { display: none !important; }
-  .label {
-    width: 100%;
+
+  /* Hide the interactive master label; print only the cloned sheet. */
+  #label { display: none !important; }
+
+  #print-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+  }
+
+  /* One slot per label copy. `--z` (zoom) is set per-layout by app.js and
+     scales the whole label — layout box included — so N fit per sheet. */
+  .print-cell {
+    zoom: var(--z, 1);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Re-show the cloned labels (the master #label rule above hid by id only). */
+  .print-cell .label {
+    display: flex !important;
+    width: 148mm;      /* A5 base width; --z scales it down for smaller layouts */
     margin: 0;
     border: var(--border);
+    background: #fff;
   }
+
   .field:focus { background: transparent; }
-  /* keep placeholders from printing as grey text */
+  /* never print grey placeholder text */
   .field:empty::before { content: ""; }
 }
