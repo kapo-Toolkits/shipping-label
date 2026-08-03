@@ -38,3 +38,9 @@ Just open `index.html` in a browser (or serve the folder with any static server)
 | `index.html` | Label layout + CDN library tags |
 | `style.css`  | Borders, cell dividers, placeholders, print & multi-up rules |
 | `app.js`     | Barcode/QR generation, persistence, layout/copies, print-sheet |
+
+## License
+
+**Public domain — [The Unlicense](LICENSE).** No restrictions of any kind:
+copy, modify, publish, use, compile, sell, or distribute it for any purpose,
+commercial or not, with no attribution required. Do whatever you want with it.
