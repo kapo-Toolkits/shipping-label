@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipping Label Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toolbar (hidden when printing) -->
+  <div class="toolbar" id="toolbar">
+    <button type="button" id="printBtn">🖨️ Print / Save PDF</button>
+    <button type="button" id="clearBtn">🧹 Clear</button>
+    <span class="toolbar-note">🔒 Nothing is uploaded — everything stays in your browser.</span>
+  </div>
+
+  <!-- The printable label -->
+  <div class="label" id="label">
+
+    <!-- 1. Top row: FROM (left) | Phone (right) -->
+    <div class="row top-row">
+      <div class="cell from-cell">
+        <span class="lbl">FROM:</span>
+        <div class="field sender" contenteditable="true"
+             data-key="sender" data-placeholder="Sender name"></div>
+        <div class="field datetime" contenteditable="true"
+             data-key="datetime" data-placeholder="DD.MM.YYYY HH:MM"></div>
+      </div>
+      <div class="cell phone-cell">
+        <span class="lbl">Phone:</span>
+        <div class="field phone" contenteditable="true"
+             data-key="phone" data-placeholder="Phone number"></div>
+      </div>
+    </div>
+
+    <!-- 2. Barcode row -->
+    <div class="row barcode-row">
+      <svg id="barcode" class="barcode"></svg>
+      <div class="field tracking" contenteditable="true"
+           data-key="tracking" data-placeholder="Tracking number"></div>
+    </div>
+
+    <!-- 3. TO row -->
+    <div class="row to-row">
+      <span class="lbl">TO:</span>
+      <div class="field recipient" contenteditable="true"
+           data-key="recipient" data-placeholder="Recipient name and address"></div>
+    </div>
+
+    <!-- 4. Product row -->
+    <div class="row product-row">
+      <div class="cell product-label-cell">
+        <span class="lbl">Product description:</span>
+      </div>
+      <div class="cell product-desc-cell">
+        <div class="field product" contenteditable="true"
+             data-key="product" data-placeholder="Product description"></div>
+      </div>
+    </div>
+
+    <!-- 5. Weight / Quantity row -->
+    <div class="row wq-row">
+      <div class="cell weight-cell">
+        <span class="lbl">Weight:</span>
+        <div class="field weight" contenteditable="true"
+             data-key="weight" data-placeholder="—"></div>
+      </div>
+      <div class="cell qty-cell">
+        <span class="lbl">Quantity:</span>
+        <div class="field quantity" contenteditable="true"
+             data-key="quantity" data-placeholder="—"></div>
+      </div>
+    </div>
+
+    <!-- 6. Bottom row: QR | courier/city | ZONE -->
+    <div class="row bottom-row">
+      <div class="cell qr-cell">
+        <div id="qrcode" class="qr"></div>
+      </div>
+      <div class="cell courier-cell">
+        <div class="field courier" contenteditable="true"
+             data-key="courier" data-placeholder="Courier / City"></div>
+      </div>
+      <div class="cell zone-cell">
+        <span class="lbl">ZONE</span>
+        <div class="field zone" contenteditable="true"
+             data-key="zone" data-placeholder="—"></div>
+      </div>
+    </div>
+
+    <!-- 7. Footer: right-aligned reference code -->
+    <div class="row ref-footer">
+      <div class="field ref" contenteditable="true"
+           data-key="ref" data-placeholder="Reference code"></div>
+    </div>
+
+  </div>
+
+  <!-- Libraries from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
