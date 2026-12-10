@@ -2,7 +2,7 @@
 
 A single, printable, **blank & fillable** shipping label that runs entirely in your browser — no build step, no framework, no server.
 
-**Live:** https://ezdanapak.github.io/shipping-label/
+**Live:** https://kapo-toolkits.github.io/shipping-label/
 
 ## What it does
 
